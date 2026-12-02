@@ -1,7 +1,8 @@
-from flask import Flask, request, redirect, render_template
+from flask import Flask, request, redirect, render_template, session
 
 import sqlite3
 import os
+from werkzeug.security import check_password_hash
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "donations.db")
 app = Flask(__name__)
@@ -90,5 +91,20 @@ def edit_donation(id):
     
     conn.close()
     return render_template("edit.html", donation=donation)
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        username = request.form["username"]
+        password = request.form["password"]
+        conn = sqlite3.connect(DB_PATH)
+        conn.row_factory = sqlite3.Row
+        user = conn.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
+        conn.close()
+        if user is None or not check_password_hash(user["password_hash"], password):
+            return 'Wrong username or password. <a href="/login">Try again</a>'
+        session["user"] = username
+        return redirect("/donations")
+
+    return render_template("login.html")
 if __name__ == "__main__":
     app.run(debug=True)
