@@ -31,6 +31,10 @@ def show_donations():
 
 @app.route("/add", methods=["GET", "POST"])
 def add_donation():
+    
+    if "user" not in session:
+        return redirect("/login")
+    
     if request.method == "POST":
         name = request.form["name"]
         if name == "":
@@ -57,6 +61,10 @@ def add_donation():
     
 @app.route("/delete/<int:id>", methods=["POST"])
 def delete_donation(id):
+    if "user" not in session:
+        return redirect("/login")
+    
+    
     conn = sqlite3.connect(DB_PATH)
     conn.execute("DELETE FROM donations WHERE id = ?", (id,))
     conn.commit()
@@ -64,6 +72,10 @@ def delete_donation(id):
     return redirect("/donations")
 @app.route("/edit/<int:id>", methods=["GET", "POST"])
 def edit_donation(id):
+    if "user" not in session:
+        return redirect("/login")
+    
+    
     if request.method == "POST":
         name = request.form["name"]
         if name == "":
