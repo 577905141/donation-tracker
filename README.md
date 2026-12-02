@@ -33,5 +33,4 @@ I started by saving donations in a Python list, then moved them to a JSON file, 
 - Deploying a Flask app and fixing file paths so the database is found on the server
 
 ## What I would improve
-- Add a login so only the owner can add, edit or delete donations
 - Show a friendly error message on the form page instead of a separate page
