@@ -106,5 +106,9 @@ def login():
         return redirect("/donations")
 
     return render_template("login.html")
+@app.route("/logout")
+def logout():
+    session.pop("user", None)
+    return redirect("/donations")
 if __name__ == "__main__":
     app.run(debug=True)
