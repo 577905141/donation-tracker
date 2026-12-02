@@ -1,0 +1,8 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+<h1>Edit donation</h1>
+<form method="post">
+    Name: <input name="name" value="{{ donation['name'] }}"><br>
+    Amount: <input name="amount" type="number" value="{{ donation['amount'] }}"><br>
+    <button>Save</button>
+</form>

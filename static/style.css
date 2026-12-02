@@ -1,0 +1,39 @@
+body {
+    background-color: lightblue;
+    font-family: Arial;
+    max-width: 600px;
+    margin: auto;
+    
+    text-align: center;
+}
+h1 {
+    color: darkblue;
+}
+li {
+    color: purple;
+     margin-bottom: 12px;
+}
+.total {
+    font-size: 30px;
+    font-weight: bold;
+}
+button {
+    background-color: darkblue;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+}
+input {
+    padding: 8px;
+    border: 2px solid darkblue;
+    border-radius: 8px;
+    margin: 5px;
+}
+button:hover {
+    background-color: royalblue;
+    cursor: pointer;
+}
+li button {
+    margin-left: 10px;
+}

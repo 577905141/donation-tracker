@@ -1,0 +1,12 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+<h1>Donations</h1>
+<ol>
+{% for donation in donations %}
+     <li>{{ donation['name'] }} gave ${{ donation['amount'] }}<form method="post" action="/delete/{{ donation['id'] }}" style="display:inline" onsubmit="return confirm('Are you sure?')"><button>Delete</button></form> <a href="/edit/{{ donation['id'] }}">Edit</a>
+{% endfor %}
+</ol>
+
+<p class="total">Total: ${{ total }}</p><p>Number of donations: {{ count }}</p>
+<p>Biggest donation: ${{ biggest }}</p>
+<a href="/add">Add a donation</a>
